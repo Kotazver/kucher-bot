@@ -1,0 +1,36 @@
+import asyncio
+import logging
+import os
+
+from dotenv import load_dotenv
+from aiogram import Bot, Dispatcher
+from aiogram.filters import CommandStart
+from aiogram.types import Message
+
+# router imports
+from src.bot.handlers.start import router as start_router
+
+load_dotenv()
+
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is not set")
+
+# creating dispatcher and including routers
+dispatcher = Dispatcher()
+dispatcher.include_router(start_router)
+
+
+async def main() -> None:
+    bot = Bot(token=BOT_TOKEN)
+
+    try:
+        await dispatcher.start_polling(bot)
+    finally:
+        await bot.session.close()
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    asyncio.run(main())
