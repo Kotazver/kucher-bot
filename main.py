@@ -9,6 +9,7 @@ from aiogram.types import Message
 
 # router imports
 from src.bot.handlers.start import router as start_router
+from src.bot.handlers.video import router as video_router
 
 load_dotenv()
 
@@ -20,6 +21,7 @@ if not BOT_TOKEN:
 # creating dispatcher and including routers
 dispatcher = Dispatcher()
 dispatcher.include_router(start_router)
+dispatcher.include_router(video_router)
 
 
 async def main() -> None:
