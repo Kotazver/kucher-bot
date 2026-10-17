@@ -5,6 +5,7 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import Message
 
 from src.config.constants import MAX_TITLE_LENGTH
+from src.database.video import save_video
 
 router = Router(name=__name__)
 
@@ -33,6 +34,10 @@ async def receive_video_title(message: Message, state: FSMContext) -> None:
         await message.reply(f"Video title must be {MAX_TITLE_LENGTH} or fewer")
         return
     await state.update_data(video_title=message.text)
+
     data = await state.get_data()
+
+    await save_video(message.from_user.id, data["video_file_id"], data["video_title"])
+
     await state.clear()
     await message.reply("Success!")

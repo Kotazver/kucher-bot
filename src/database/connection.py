@@ -1,4 +1,3 @@
-from pathlib import Path
 import aiosqlite
 from src.config.constants import DATABASE_PATH
 

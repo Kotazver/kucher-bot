@@ -2,16 +2,18 @@ import asyncio
 import logging
 import os
 
+# thirdparty libs
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
-from aiogram.types import Message
 
 # router imports
 from src.bot.handlers.start import router as start_router
 from src.bot.handlers.video import router as video_router
 
+from src.database.connection import init_db
+
 load_dotenv()
+
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
@@ -25,6 +27,8 @@ dispatcher.include_router(video_router)
 
 
 async def main() -> None:
+    await init_db()
+
     bot = Bot(token=BOT_TOKEN)
 
     try:

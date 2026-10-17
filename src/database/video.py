@@ -1,0 +1,15 @@
+import time
+import aiosqlite
+from src.config.constants import DATABASE_PATH
+
+
+async def save_video(user_id: int, file_id: str, title: str) -> None:
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        await db.execute(
+            """
+            INSERT INTO videos (user_id, file_id, title, created_at)
+            VALUES (?,?,?,?)
+            """,
+            (user_id, file_id, title, int(time.time())),
+        )
+        await db.commit()
