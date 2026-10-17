@@ -16,7 +16,7 @@ class VideoUploadForm(StatesGroup):
 
 
 @router.message(Command("upload"))
-async def start_uploading(message: Message, state: FSMContext):
+async def start_uploading(message: Message, state: FSMContext) -> None:
     await message.reply("Please send video to upload")
     await state.set_state(VideoUploadForm.waiting_for_video)
 
@@ -41,3 +41,13 @@ async def receive_video_title(message: Message, state: FSMContext) -> None:
 
     await state.clear()
     await message.reply("Success!")
+
+
+@router.message(VideoUploadForm.waiting_for_video)
+async def receive_video_fail(message: Message) -> None:
+    await message.reply("Please send video to upload")
+
+
+@router.message(VideoUploadForm.waiting_for_title)
+async def receive_video_title_fail(message: Message) -> None:
+    await message.reply("Please send video title")
