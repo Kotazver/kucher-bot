@@ -5,6 +5,8 @@ from src.config.constants import DATABASE_PATH
 
 async def save_video(user_id: int, file_id: str, title: str) -> None:
     async with aiosqlite.connect(DATABASE_PATH) as db:
+        await db.execute("PRAGMA foreign_keys = ON;")
+
         await db.execute(
             """
             INSERT INTO videos (user_id, file_id, title, created_at)
@@ -12,4 +14,5 @@ async def save_video(user_id: int, file_id: str, title: str) -> None:
             """,
             (user_id, file_id, title, int(time.time())),
         )
+
         await db.commit()
