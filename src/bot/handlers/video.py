@@ -1,3 +1,5 @@
+import logging
+
 from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
@@ -8,6 +10,8 @@ from src.config.constants import MAX_TITLE_LENGTH
 from src.database.video import save_video
 
 router = Router(name=__name__)
+
+logger = logging.getLogger(__name__)
 
 
 class VideoUploadForm(StatesGroup):
@@ -39,8 +43,14 @@ async def receive_video_title(message: Message, state: FSMContext) -> None:
 
     await save_video(message.from_user.id, data["video_file_id"], data["video_title"])
 
-    await state.clear()
+    logger.info(
+        "User %s uploaded video with title %s",
+        message.from_user.id,
+        data["video_title"],
+    )
+
     await message.reply("Success!")
+    await state.clear()
 
 
 @router.message(VideoUploadForm.waiting_for_video)
