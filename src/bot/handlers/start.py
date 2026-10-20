@@ -5,6 +5,7 @@ from aiogram.loggers import logging
 
 from src.services.cache import registered_users
 from src.database.register_user import register_user
+from src.services.i18n import translate
 
 router = Router(name=__name__)
 
@@ -28,4 +29,4 @@ async def start_handler(message: Message) -> None:
             message.from_user.id,
         )
 
-    await message.answer("Hello, user")
+    await message.answer(translate("greeting"), message.from_user.language_code)
