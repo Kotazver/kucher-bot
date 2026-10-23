@@ -12,7 +12,7 @@ async def register_user(user_id: int, display_name: str, language: str) -> None:
         await db.commit()
 
 
-async def load_user(user_id) -> aiosqlite.Row or None:
+async def load_user(user_id: int) -> aiosqlite.Row or None:
     async with aiosqlite.connect(DATABASE_PATH) as db:
         db.row_factory = aiosqlite.Row
 
@@ -21,5 +21,11 @@ async def load_user(user_id) -> aiosqlite.Row or None:
         ) as cursor:
             row = await cursor.fetchone()
 
+            data = {
+                "user_id": row["user_id"],
+                "display_name": row["display_name"],
+                "language": row["language"],
+            }
+
             if row:
-                return row
+                return data
