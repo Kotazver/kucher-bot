@@ -4,7 +4,7 @@ from src.services.cache import user_cache
 from src.database.user import load_user, register_user
 
 
-async def ensure_user(message: Message):
+async def ensure_user(message: Message) -> dict:
     user_id = message.from_user.id
 
     if user_id in user_cache:
