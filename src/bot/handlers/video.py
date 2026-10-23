@@ -49,7 +49,7 @@ async def receive_video_title(message: Message, state: FSMContext, user: dict) -
 
     await save_video(message.from_user.id, data["video_file_id"], data["video_title"])
 
-    await message.reply(translate("video_success", user.language))
+    await message.reply(translate("video_success", user["language"]))
     await state.clear()
 
 
