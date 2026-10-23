@@ -60,10 +60,10 @@ async def receive_video_title(message: Message, state: FSMContext, user: dict) -
 
 
 @router.message(VideoUploadForm.waiting_for_video)
-async def receive_video_fail(message: Message) -> None:
-    await message.reply("Please send video to upload")
+async def receive_video_fail(message: Message, user: dict) -> None:
+    await message.reply(translate("request_video", user["language"]))
 
 
 @router.message(VideoUploadForm.waiting_for_title)
-async def receive_video_title_fail(message: Message) -> None:
-    await message.reply("Please send video title")
+async def receive_video_title_fail(message: Message, user: dict) -> None:
+    await message.reply(translate("request_title", user["language"]))
