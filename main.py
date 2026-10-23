@@ -9,7 +9,7 @@ from aiogram import Bot, Dispatcher
 # router imports
 from src.bot.handlers.start import router as start_router
 from src.bot.handlers.video import router as video_router
-
+from src.bot.middleware.user import UserMiddleware
 from src.database.connection import init_db
 
 load_dotenv()
@@ -22,6 +22,8 @@ if not BOT_TOKEN:
 
 # creating dispatcher and including routers
 dispatcher = Dispatcher()
+dispatcher.message.outer_middleware(UserMiddleware())
+
 dispatcher.include_router(start_router)
 dispatcher.include_router(video_router)
 
