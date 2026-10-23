@@ -1,1 +1,1 @@
-registered_users = set()
+user_cache = dict()
