@@ -1,6 +1,10 @@
+import logging
 import time
 import aiosqlite
+
 from src.config.constants import DATABASE_PATH
+
+logger = logging.getLogger(__name__)
 
 
 async def save_video(user_id: int, file_id: str, title: str) -> None:
@@ -16,3 +20,5 @@ async def save_video(user_id: int, file_id: str, title: str) -> None:
         )
 
         await db.commit()
+
+        logger.info("New video '%s' by %s", title, user_id)
