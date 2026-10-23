@@ -1,6 +1,26 @@
 {
     "greeting" : {
-        "en" : "Hello",
-        "uk" : "Привіт"
+        "en" : "Hello!",
+        "uk" : "Привіт!"
+    },
+
+    "request_video" : {
+        "en" : "Please send video to upload",
+        "uk" : "Будь ласка, надішліть відео для зваантаження"
+    },
+
+    "request_title" : {
+        "en" : "Enter video title",
+        "uk" : "Введіть назву відео"
+    },
+
+    "title_length_fallback" : {
+        "en" : "Video title must be {MAX_TITLE_LENGTH} or fewer",
+        "uk" : "Назва відео має містити не більше {MAX_TITLE_LENGTH} символів"
+    },
+
+    "video_success" : {
+        "en" : "Video has been loaded successfully!",
+        "uk" : "Відео успішно завантажено!"
     }
 }
