@@ -22,3 +22,17 @@ async def save_video(user_id: int, file_id: str, title: str) -> None:
         await db.commit()
 
         logger.info("New video '%s' by %s", title, user_id)
+
+
+async def get_videos(user_id: int) -> list:
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        db.row_factory = aiosqlite.Row
+        async with db.execute(
+            """
+            SELECT id, file_id, title, created_at FROM videos
+            WHERE user_id = ?
+            ORDER BY created_at DESC
+            """,
+            (user_id,),
+        ) as cursor:
+            return await cursor.fetchall()
