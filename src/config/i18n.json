@@ -22,5 +22,15 @@
     "video_success" : {
         "en" : "Video has been loaded successfully!",
         "uk" : "Відео успішно завантажено!"
+    },
+
+    "select_video" : {
+        "en" : "Please select video",
+        "uk" : "Будь ласка, оберіть відео"
+    },
+
+    "no_videos_loaded_fallback" : {
+        "en" : "There aren't any videos uploaded by you",
+        "uk" : "Ви не завантажили жодного відео"
     }
 }
