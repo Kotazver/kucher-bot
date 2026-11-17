@@ -13,4 +13,6 @@ logger = logging.getLogger(__name__)
 
 @router.message(CommandStart())
 async def start_handler(message: Message, user: dict) -> None:
-    await message.answer(translate("greeting", user["language"]))
+    await message.answer(
+        translate("greeting", user["language"]),
+    )
