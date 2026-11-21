@@ -85,7 +85,9 @@ async def check_my_videos(message: Message, state: FSMContext, user: dict) -> No
 
 
 @router.callback_query(SelectingVideoState.watching_videos, F.data.startswith("video:"))
-async def handle_videos_selector(callback: CallbackQuery, state: FSMContext) -> None:
+async def handle_videos_selector(
+    callback: CallbackQuery, state: FSMContext, user: dict
+) -> None:
     try:
         db_video_id = int(callback.data[6:])
     except ValueError:
@@ -100,7 +102,9 @@ async def handle_videos_selector(callback: CallbackQuery, state: FSMContext) -> 
 
     selected_video_id = selected_video.get("selected_video_id")
     if selected_video_id and db_video_id == selected_video_id:
-        await callback.answer("Video is already selected")
+        await callback.answer(
+            translate("video_is_already_selected_fallback", user["language"])
+        )
         return
 
     video = await get_video(db_video_id)

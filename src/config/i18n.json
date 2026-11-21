@@ -32,5 +32,10 @@
     "no_videos_loaded_fallback" : {
         "en" : "There aren't any videos uploaded by you",
         "uk" : "Ви не завантажили жодного відео"
+    },
+
+    "video_is_already_selected_fallback" : {
+        "en" : "Video is already selected",
+        "uk" : "Обране вами відео вже вибрано"
     }
 }
