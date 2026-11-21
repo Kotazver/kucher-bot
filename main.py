@@ -23,6 +23,7 @@ if not BOT_TOKEN:
 # creating dispatcher and including routers
 dispatcher = Dispatcher()
 dispatcher.message.outer_middleware(UserMiddleware())
+dispatcher.callback_query.outer_middleware(UserMiddleware())
 
 dispatcher.include_router(start_router)
 dispatcher.include_router(video_router)

@@ -1,7 +1,7 @@
 from typing import Any, Awaitable, Callable
 
 from aiogram import BaseMiddleware
-from aiogram.types import Message, TelegramObject
+from aiogram.types import Message, TelegramObject, CallbackQuery
 
 from src.services.user_service import ensure_user
 
@@ -13,7 +13,7 @@ class UserMiddleware(BaseMiddleware):
         event: TelegramObject,
         data: dict[str, Any],
     ) -> Any:
-        if isinstance(event, Message):
-            data["user"] = await ensure_user(event)
+        if isinstance(event, (Message, CallbackQuery)):
+            data["user"] = await ensure_user(event.from_user)
 
         return await handler(event, data)
