@@ -110,7 +110,7 @@ async def handle_videos_selector(
     video = await get_video(db_video_id)
 
     if not video:
-        await callback.answer("Can't get video 3:(")
+        await callback.answer("Can't get video :(")
         return
 
     await callback.message.edit_media(
