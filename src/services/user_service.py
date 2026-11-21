@@ -1,11 +1,11 @@
-from aiogram.types import Message
+from aiogram.types import User
 
 from src.services.cache import user_cache
 from src.database.user import load_user, register_user
 
 
-async def ensure_user(message: Message) -> dict:
-    user_id = message.from_user.id
+async def ensure_user(telegram_user: User) -> dict:
+    user_id = telegram_user.id
 
     if user_id in user_cache:
         return user_cache[user_id]
@@ -15,14 +15,14 @@ async def ensure_user(message: Message) -> dict:
     if not user_data:
         await register_user(
             user_id,
-            message.from_user.first_name,
-            message.from_user.language_code or "en",
+            telegram_user.first_name,
+            telegram_user.language_code or "en",
         )
 
         user_data = {
             "user_id": user_id,
-            "display_name": message.from_user.first_name,
-            "language": message.from_user.language_code or "en",
+            "display_name": telegram_user.first_name,
+            "language": telegram_user.language_code or "en",
         }
 
         user_cache[user_id] = user_data
