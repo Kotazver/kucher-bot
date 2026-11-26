@@ -4,12 +4,13 @@ from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import Message, CallbackQuery, InputMediaVideo
+from aiogram.types import CallbackQuery, InputMediaVideo, Message
 
-from src.config.constants import MAX_TITLE_LENGTH
-from src.database.video import save_video, get_videos, get_video
-from src.services.i18n import translate
 from src.bot.keyboards.video import video_selector
+from src.config.constants import MAX_TITLE_LENGTH
+from src.database.video import get_video, get_videos, save_video
+from src.services.clean_chat import Cleaner
+from src.services.i18n import translate
 
 router = Router(name=__name__)
 
@@ -68,8 +69,11 @@ class SelectingVideoState(StatesGroup):
 
 
 @router.message(Command("myvids"))
-async def check_my_videos(message: Message, state: FSMContext, user: dict) -> None:
+async def check_my_videos(
+    message: Message, state: FSMContext, user: dict, cleaner: Cleaner
+) -> None:
     await state.clear()
+    await cleaner.delete(user["user_id"], "myvids")
 
     videos = await get_videos(user["user_id"])
 
@@ -77,9 +81,11 @@ async def check_my_videos(message: Message, state: FSMContext, user: dict) -> No
         await message.reply(translate("no_videos_loaded_fallback", user["language"]))
         return
 
-    await message.answer(
+    temp_msg = await message.answer(
         translate("select_video", user["language"]), reply_markup=video_selector(videos)
     )
+
+    cleaner.track(user["user_id"], "myvids", temp_msg.message_id)
 
     await state.set_state(SelectingVideoState.watching_videos)
 
