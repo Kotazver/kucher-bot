@@ -13,6 +13,16 @@ class Cleaner:
 
         self.temp_messages[chat_id][message_key] = message_id
 
+    def untrack(self, chat_id, message_key):
+        if not self.temp_messages.get(chat_id):
+            return
+
+        self.temp_messages[chat_id].pop(message_key, None)
+
+        if self.temp_messages[chat_id] == {}:
+            self.temp_messages.pop(chat_id)
+            
+
     async def delete(self, chat_id, message_key):
         chat_messages = self.temp_messages.get(chat_id)
         if not chat_messages:
@@ -24,8 +34,7 @@ class Cleaner:
 
         try:
             await self.bot.delete_message(chat_id, message_id)
-        except TelegramBadRequest as error:
-            if error == "Telegram server says - Bad Request: message to delete not found":
-                self.temp_messages[chat_id].pop(message_key)
-                
-        self.temp_messages[chat_id].pop(message_key)
+        except TelegramBadRequest:
+            self.temp_messages[chat_id].pop(message_key)
+        else:
+            self.temp_messages[chat_id].pop(message_key)
