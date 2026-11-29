@@ -73,7 +73,7 @@ async def check_my_videos(
     message: Message, state: FSMContext, user: dict, cleaner: Cleaner
 ) -> None:
     await state.clear()
-    await cleaner.delete(user["user_id"], "myvids")
+    await cleaner.delete(user["user_id"])
 
     videos = await get_videos(user["user_id"])
 
@@ -85,7 +85,7 @@ async def check_my_videos(
         translate("select_video", user["language"]), reply_markup=video_selector(videos)
     )
 
-    cleaner.track(user["user_id"], "myvids", temp_msg.message_id)
+    cleaner.track(user["user_id"], temp_msg.message_id)
 
     await state.set_state(SelectingVideoState.watching_videos)
 
