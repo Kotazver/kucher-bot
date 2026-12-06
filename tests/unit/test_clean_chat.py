@@ -6,7 +6,7 @@ from src.services.clean_chat import Cleaner
 
 
 @pytest.mark.asyncio
-async def test_cleaner_deletes_trecked_message():
+async def test_cleaner_deletes_tracked_message():
     fake_bot = Mock()
     fake_bot.delete_message = AsyncMock()
 
