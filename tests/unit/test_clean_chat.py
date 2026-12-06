@@ -18,9 +18,10 @@ def cleaner(bot):
     return Cleaner(bot)
 
 
-def test_cleaner_track_tracks_message(cleaner):
+def test_cleaner_tracks_message(cleaner):
     cleaner.track(42, 100)
     assert 42 in cleaner.temp_messages
+    assert 100 in cleaner.temp_messages[42]
 
 
 def test_cleaner_untracks_message(cleaner):
@@ -37,4 +38,18 @@ async def test_cleaner_deletes_tracked_message(cleaner, bot):
     await cleaner.delete(42)
 
     bot.delete_message.assert_awaited_once_with(42, 100)
+    assert 42 not in cleaner.temp_messages
+
+
+@pytest.mark.asyncio
+async def test_cleaner_deletes_all_tracked_messages(cleaner, bot):
+    cleaner.track(42, 100)
+    cleaner.track(42, 200)
+
+    await cleaner.delete(42)
+
+    bot.delete_message.assert_any_await(42, 100)
+    bot.delete_message.assert_any_await(42, 200)
+
+    assert bot.delete_message.await_count == 2
     assert 42 not in cleaner.temp_messages
