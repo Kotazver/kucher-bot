@@ -1,5 +1,6 @@
 from unittest.mock import AsyncMock, Mock
 
+from aiogram.exceptions import TelegramBadRequest
 import pytest
 
 from src.services.clean_chat import Cleaner
@@ -52,4 +53,16 @@ async def test_cleaner_deletes_all_tracked_messages(cleaner, bot):
     bot.delete_message.assert_any_await(42, 200)
 
     assert bot.delete_message.await_count == 2
+    assert 42 not in cleaner.temp_messages
+
+
+@pytest.mark.asyncio
+async def test_cleaner_ignores_missing_message(cleaner, bot):
+    bot.delete_message.side_effect = TelegramBadRequest(Mock(), "Bad Request: message to delete not found")
+
+    cleaner.track(42, 100)
+
+    await cleaner.delete(42)
+
+    bot.delete_message.assert_awaited_once_with(42, 100)
     assert 42 not in cleaner.temp_messages
