@@ -1,1 +1,1 @@
-user_cache = dict()
+user_cache = {}

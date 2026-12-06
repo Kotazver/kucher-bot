@@ -1,7 +1,7 @@
 from aiogram.types import User
 
-from src.services.cache import user_cache
 from src.database.user import load_user, register_user
+from src.services.cache import user_cache
 
 
 async def ensure_user(telegram_user: User) -> dict:
