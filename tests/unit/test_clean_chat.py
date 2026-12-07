@@ -1,7 +1,7 @@
 from unittest.mock import AsyncMock, Mock
 
-from aiogram.exceptions import TelegramBadRequest
 import pytest
+from aiogram.exceptions import TelegramBadRequest
 
 from src.services.clean_chat import Cleaner
 
@@ -32,6 +32,13 @@ def test_cleaner_untracks_message(cleaner):
     assert 42 not in cleaner.temp_messages
 
 
+def test_cleaner_untracks_unknown_message(cleaner):
+    cleaner.track(42, 100)
+    cleaner.untrack(42, 200)
+
+    assert 100 in cleaner.temp_messages[42]
+
+
 @pytest.mark.asyncio
 async def test_cleaner_deletes_tracked_message(cleaner, bot):
     cleaner.track(42, 100)
@@ -58,7 +65,9 @@ async def test_cleaner_deletes_all_tracked_messages(cleaner, bot):
 
 @pytest.mark.asyncio
 async def test_cleaner_ignores_missing_message(cleaner, bot):
-    bot.delete_message.side_effect = TelegramBadRequest(Mock(), "Bad Request: message to delete not found")
+    bot.delete_message.side_effect = TelegramBadRequest(
+        Mock(), "Bad Request: message to delete not found"
+    )
 
     cleaner.track(42, 100)
 
