@@ -75,3 +75,10 @@ async def test_cleaner_ignores_missing_message(cleaner, bot):
 
     bot.delete_message.assert_awaited_once_with(42, 100)
     assert 42 not in cleaner.temp_messages
+
+
+@pytest.mark.asyncio
+async def test_celaner_does_nothing_for_unknown_chat(cleaner, bot):
+    await cleaner.delete(42)
+
+    bot.delete_message.assert_not_awaited()
