@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from src.bot.handlers.start import router as start_router
 from src.bot.handlers.video import router as video_router
 from src.bot.middleware.user import UserMiddleware
+from src.config.constants import DATABASE_PATH
 from src.database.connection import init_db
 from src.services.clean_chat import Cleaner
 
@@ -38,7 +39,7 @@ dispatcher.include_router(video_router)
 
 
 async def main() -> None:
-    await init_db()
+    await init_db(DATABASE_PATH)
 
 
     try:

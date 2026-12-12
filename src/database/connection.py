@@ -1,11 +1,10 @@
 import aiosqlite
-from src.config.constants import DATABASE_PATH
 
 
-async def init_db() -> None:
-    DATABASE_PATH.parent.mkdir(exist_ok=True)
+async def init_db(database_path) -> None:
+    database_path.parent.mkdir(exist_ok=True)
 
-    async with aiosqlite.connect(DATABASE_PATH) as db:
+    async with aiosqlite.connect(database_path) as db:
         await db.execute("PRAGMA foreign_keys = ON")
 
         await db.execute(
