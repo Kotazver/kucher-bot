@@ -1,7 +1,9 @@
+from pathlib import Path
+
 import aiosqlite
 
 
-async def init_db(database_path) -> None:
+async def init_db(database_path: Path) -> None:
     database_path.parent.mkdir(exist_ok=True)
 
     async with aiosqlite.connect(database_path) as db:
