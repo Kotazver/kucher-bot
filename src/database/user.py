@@ -40,5 +40,3 @@ async def load_user(database_path: Path, user_id: int) -> dict | None:
 
             if row:
                 return data
-
-                logger.info("User %s has been loaded from database", user_id)
